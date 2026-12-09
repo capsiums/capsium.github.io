@@ -1,14 +1,15 @@
 ---
 layout: ../../layouts/Markdown.astro
-title: Capsium now publishes a NewsML-G2 news feed
 date: 2026-12-09
-description: This site now publishes dated news posts and emits a static NewsML-G2 feed at /news-data/newsml.xml for ingestion by the Ribose network hub.
 authors:
   - Capsium
+
+title: "Capsium: desktop applications, packaged and verified"
+description: "A standard container for desktop applications — signed manifests, verified contents, one packaging story."
 ---
 
-The Capsium website now includes a news section and emits a static, machine-readable NewsML-G2 feed at `/news-data/newsml.xml`.
+Desktop application distribution is a pile of per-platform conventions. Capsium is a standard application container: your desktop app, its assets, and its manifest packaged once, with signed manifests that make the contents verifiable before anything runs.
 
-Each dated post published under `/blog/` generates a corresponding NewsML-G2 article package under `/news-data/articles/` with canonical links pointing back to its URL on `https://www.capsium.org/blog/`.
+The Capsium specification and the packaging tooling define what a Capsium package contains and how its integrity is checked — so verification is a property of the package, not of the installer's goodwill.
 
-The Ribose network hub ingests this feed at build time so updates published here can be syndicated across the network with attribution back to this site.
+Capsium is developed under the [capsiums organization](https://github.com/capsiums); the specification, tooling, and documentation are on this site.
