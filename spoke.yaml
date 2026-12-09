@@ -1,0 +1,5 @@
+id: capsiums
+name: Capsium
+base: https://www.capsium.org
+contentDir: src/pages/blog
+outDir: dist/news-data

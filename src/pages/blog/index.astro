@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+
+interface PostFrontmatter {
+  title?: string;
+  date?: string | Date;
+  description?: string;
+  authors?: string[];
+  draft?: boolean;
+}
+
+const modules = import.meta.glob<{ frontmatter: PostFrontmatter }>('./*.md', {
+  eager: true,
+});
+
+const posts = Object.entries(modules)
+  .map(([path, mod]) => ({
+    url: `/blog/${path.replace(/^\.\//, '').replace(/\.md$/, '')}/`,
+    frontmatter: mod.frontmatter,
+  }))
+  .filter((p) => p.frontmatter.title && p.frontmatter.date && !p.frontmatter.draft)
+  .sort(
+    (a, b) =>
+      new Date(b.frontmatter.date!).getTime() - new Date(a.frontmatter.date!).getTime(),
+  );
+---
+
+<Base title="Blog" description="Updates and announcements from the Capsium project.">
+  <PageHero
+    eyebrow="Blog"
+    title="Capsium News"
+    lead="Updates and announcements from the Capsium project."
+  />
+
+  <section class="py-16 lg:py-20">
+    <div class="container-site max-w-3xl">
+      {
+        posts.length === 0 ? (
+          <p class="text-ink/70 dark:text-cream/65">No posts yet — check back soon.</p>
+        ) : (
+          <div class="flex flex-col gap-6">
+            {posts.map((post) => (
+              <a href={post.url} class="card block">
+                <p class="eyebrow">
+                  {new Date(post.frontmatter.date!).toLocaleDateString('en-US', {
+                    month: 'long',
+                    day: 'numeric',
+                    year: 'numeric',
+                    timeZone: 'UTC',
+                  })}
+                  {post.frontmatter.authors?.length
+                    ? ` · ${post.frontmatter.authors.join(', ')}`
+                    : ''}
+                </p>
+                <h2 class="mt-2 font-display text-xl font-semibold tracking-tight text-ink dark:text-white">
+                  {post.frontmatter.title}
+                </h2>
+                {post.frontmatter.description && (
+                  <p class="mt-2 text-sm leading-relaxed text-ink/70 dark:text-cream/65">
+                    {post.frontmatter.description}
+                  </p>
+                )}
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </section>
+</Base>
