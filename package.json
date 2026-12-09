@@ -6,9 +6,10 @@
   "description": "Capsium project website — built with Astro, Tailwind CSS and Vue islands",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/emit-newsml.mjs",
     "preview": "astro preview",
     "check": "astro check",
+    "test": "node --test tests/*.test.mjs",
     "docs:api:js": "typedoc --options typedoc.json",
     "astro": "astro"
   },
@@ -26,6 +27,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
+    "js-yaml": "^5.5.1",
+    "marked": "^18.4.1",
+    "newsmlg2": "^0.2.1",
     "typedoc": "^0.28.20",
     "typescript": "^5.9.3"
   }
