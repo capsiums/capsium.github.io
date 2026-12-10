@@ -4,12 +4,24 @@ date: 2026-12-09
 authors:
   - Capsium
 
-title: "Capsium: desktop applications, packaged and verified"
-description: "A standard container for desktop applications — signed manifests, verified contents, one packaging story."
+
+title: "Capsium: packaged content applications, served locally"
+description: "Capsium packages content, data, and metadata into a standard .cap container — creation, management, and deployment with one tool."
 ---
 
-Desktop application distribution is a pile of per-platform conventions. Capsium is a standard application container: your desktop app, its assets, and its manifest packaged once, with signed manifests that make the contents verifiable before anything runs.
+A content application combines three concerns that are usually managed
+separately: the content, the data on which it operates, and the metadata that
+binds them. Capsium provides a standard container for that combination — the
+.cap package — together with a single tool for its creation, management, and
+deployment.
 
-The Capsium specification and the packaging tooling define what a Capsium package contains and how its integrity is checked — so verification is a property of the package, not of the installer's goodwill.
+The following sequence demonstrates the complete workflow:
+wget
+https://github.com/capsiums/cap-story/releases/download/v0.9.0/story_of_claire-0.9.0.cap
+capsium reactor serve story_of_claire-0.9.0.cap
+    open
+http://localhost:8864
 
-Capsium is developed under the [capsiums organization](https://github.com/capsiums); the specification, tooling, and documentation are on this site.
+Capsium is developed as a Ruby gem under the capsiums
+organization; the gem, the container format, and the reactor are published on
+this site and in the repository.
