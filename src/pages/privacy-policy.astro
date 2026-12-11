@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+---
+
+<Base
+  title="Privacy Policy"
+  description="Capsium privacy policy: what personal data we collect, how we use it, and how we protect it."
+>
+  <PageHero
+    eyebrow="Legal"
+    title="Privacy Policy"
+    lead="Your privacy is important to us. This privacy policy explains what personal data we collect and how we use it."
+  />
+
+  <section class="py-16 lg:py-20">
+    <div
+      class="container-site max-w-3xl space-y-5 leading-relaxed text-ink/80 dark:text-cream/75"
+    >
+      <h2 class="font-display text-2xl font-semibold tracking-tight text-ink dark:text-white">
+        Information Collection
+      </h2>
+      <p>
+        We collect information that you provide to us directly, such as when you
+        create an account, update your profile, or interact with our services.
+      </p>
+
+      <h2
+        class="pt-4 font-display text-2xl font-semibold tracking-tight text-ink dark:text-white"
+      >
+        Use of Information
+      </h2>
+      <p>
+        We use the information we collect to provide, maintain, and improve our
+        services, to communicate with you, and to protect our users.
+      </p>
+
+      <p>
+        For more details on our privacy practices, please read our full privacy
+        policy.
+      </p>
+    </div>
+  </section>
+</Base>
