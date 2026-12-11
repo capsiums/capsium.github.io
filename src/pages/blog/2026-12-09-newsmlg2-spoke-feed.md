@@ -16,11 +16,12 @@ binds them. Capsium provides a standard container for that combination — the
 deployment.
 
 The following sequence demonstrates the complete workflow:
-wget
-https://github.com/capsiums/cap-story/releases/download/v0.9.0/story_of_claire-0.9.0.cap
+
+```sh
+wget https://github.com/capsiums/cap-story/releases/download/v0.9.0/story_of_claire-0.9.0.cap
 capsium reactor serve story_of_claire-0.9.0.cap
-    open
-http://localhost:8864
+open http://localhost:8864
+```
 
 Capsium is developed as a Ruby gem under the capsiums
 organization; the gem, the container format, and the reactor are published on
