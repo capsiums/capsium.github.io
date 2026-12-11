@@ -86,7 +86,29 @@ describe("NewsML-G2 spoke emission", () => {
       );
     }
 
-    // 5. Re-emitting produces byte-identical output (determinism)
+    // 5. No internal network-membership post; feed headline and /blog show real product content
+    assert.ok(
+      !posts.some((p) => p.id.includes("spoke-feed")),
+      "internal spoke-feed post must not exist in src/pages/blog",
+    );
+    assert.ok(
+      !feedXml.includes("spoke-feed"),
+      "internal spoke-feed post must not appear in newsml.xml",
+    );
+    const headlineMatch = feedXml.match(/<headline>([^<]+)<\/headline>/);
+    assert.ok(headlineMatch, "expected a <headline> in newsml.xml");
+    assert.match(headlineMatch[1], /Capsium/i);
+    assert.doesNotMatch(headlineMatch[1], /NewsML-G2|spoke/i);
+    assert.ok(
+      listingHtml.includes(headlineMatch[1]),
+      "listing page /blog must display the headline post title",
+    );
+    assert.ok(
+      !listingHtml.includes("No posts yet"),
+      "listing page /blog must not show empty-state placeholder",
+    );
+
+    // 6. Re-emitting produces byte-identical output (determinism)
     const beforeFiles = walkFiles(OUT_DIR);
     const beforeBytes = new Map(beforeFiles.map((f) => [f, readFileSync(f)]));
 
