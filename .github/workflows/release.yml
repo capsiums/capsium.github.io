@@ -43,6 +43,9 @@ jobs:
       - name: Build site
         run: npm run build
 
+      - name: Site conformance check
+        run: npm run check:conformance
+
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:

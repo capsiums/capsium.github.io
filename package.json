@@ -9,6 +9,7 @@
     "build": "astro build && node scripts/emit-newsml.mjs",
     "preview": "astro preview",
     "check": "astro check",
+    "check:conformance": "node scripts/site-conformance-check.mjs",
     "test": "node --test tests/*.test.mjs",
     "docs:api:js": "typedoc --options typedoc.json",
     "astro": "astro"

@@ -40,7 +40,7 @@ platform crypto is injected (<code>HashProvider</code>/<code>SignatureProvider</
 </code><button type="button">Copy</button></pre>
 
 <p>JSON Schemas (draft 2020-12) for the canonical configs are generated from
-these models — emitted under <a href="../media/schemas"><code>schemas/</code></a> with <code>$id</code>s
+these models — emitted under <a href="/specifications"><code>schemas/</code></a> with <code>$id</code>s
 <code>https://www.capsium.org/schemas/&lt;name&gt;.schema.json</code> (<code>metadata</code>,
 <code>manifest</code>, <code>routes</code>, <code>storage</code>, <code>security</code>, <code>authentication</code>):</p>
 <pre><code class="ts"><span class="hl-3">import</span><span class="hl-1"> { </span><span class="hl-4">buildJsonSchemas</span><span class="hl-1"> } </span><span class="hl-3">from</span><span class="hl-1"> </span><span class="hl-2">&#39;@capsium/core&#39;</span><span class="hl-1">;</span><br/><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-6">schemas</span><span class="hl-1"> = </span><span class="hl-0">buildJsonSchemas</span><span class="hl-1">(); </span><span class="hl-7">// regenerate: yarn workspace @capsium/core build:schemas</span>

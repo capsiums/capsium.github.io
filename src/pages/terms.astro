@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+---
+
+<Base
+  title="Terms of Service"
+  description="Capsium terms of service: the terms that apply to your access and use of our services."
+>
+  <PageHero
+    eyebrow="Legal"
+    title="Terms of Service"
+    lead="These terms of service (“Terms”) apply to your access and use of our services. By accessing or using our services, you agree to be bound by these Terms."
+  />
+
+  <section class="py-16 lg:py-20">
+    <div
+      class="container-site max-w-3xl space-y-5 leading-relaxed text-ink/80 dark:text-cream/75"
+    >
+      <h2 class="font-display text-2xl font-semibold tracking-tight text-ink dark:text-white">
+        Use of Services
+      </h2>
+      <p>
+        You must follow any policies made available to you within the services.
+        You may use our services only as permitted by law.
+      </p>
+
+      <h2
+        class="pt-4 font-display text-2xl font-semibold tracking-tight text-ink dark:text-white"
+      >
+        Termination
+      </h2>
+      <p>
+        We may suspend or terminate your access to our services if you do not
+        comply with our Terms or if we are investigating suspected misconduct.
+      </p>
+
+      <p>
+        For more details on our terms, please read our full terms of service.
+      </p>
+    </div>
+  </section>
+</Base>
