@@ -28,8 +28,8 @@ const groups = [
   {
     title: 'Legal',
     links: [
-      { href: '/privacy-policy', label: 'Privacy Policy' },
-      { href: '/terms-of-service', label: 'Terms of Service' },
+      { href: '/privacy', label: 'Privacy Policy' },
+      { href: '/terms', label: 'Terms of Service' },
     ],
   },
 ];
@@ -89,8 +89,24 @@ const groups = [
     <div
       class="container-site flex flex-col items-center justify-between gap-2 py-5 text-xs text-cream/45 sm:flex-row"
     >
-      <p>© {year} <a href="https://www.ribose.com" target="_blank" rel="noopener noreferrer" class="underline decoration-cream/30 underline-offset-2 transition-colors hover:text-glow">Ribose</a>. All rights reserved.</p>
-      <p>Open source under the MIT license.</p>
+      <p>
+        © {year}{' '}
+        <a
+          href="https://www.ribose.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline decoration-cream/30 underline-offset-2 transition-colors hover:text-glow"
+        >Ribose</a>. All rights reserved. An open source project of Ribose.
+      </p>
+      <p>
+        Open source under the MIT license. Content licensed under{' '}
+        <a
+          href="https://creativecommons.org/licenses/by/4.0/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline decoration-cream/30 underline-offset-2 transition-colors hover:text-glow"
+        >CC BY 4.0</a>.
+      </p>
     </div>
   </div>
 </footer>
